@@ -1,0 +1,27 @@
+name: Mini App embed check
+description: Fail the build when a Farcaster / Base App mini app embed or farcaster.json manifest is broken.
+author: penny24x7
+branding:
+  icon: check-square
+  color: blue
+inputs:
+  urls:
+    description: One or more mini app URLs, separated by spaces or new lines.
+    required: true
+  fail-on-error:
+    description: Set to "false" to only report (never fail the job).
+    required: false
+    default: "true"
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        MAC_URLS: ${{ inputs.urls }}
+        MAC_FAIL: ${{ inputs.fail-on-error }}
+      run: |
+        set +e
+        python3 "$GITHUB_ACTION_PATH/check.py" $MAC_URLS
+        code=$?
+        if [ "$MAC_FAIL" = "false" ]; then exit 0; fi
+        exit $code
