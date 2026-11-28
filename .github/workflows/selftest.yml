@@ -1,0 +1,20 @@
+name: selftest
+on:
+  push:
+  workflow_dispatch:
+jobs:
+  valid:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./
+        with:
+          urls: https://anansidata-miniapp.vercel.app
+  report-only:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./
+        with:
+          urls: https://example.com/
+          fail-on-error: "false"
