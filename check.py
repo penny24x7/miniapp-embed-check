@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Mini App embed check: will this URL render as a Farcaster / Base App mini app card?
+"""Mini App embed check: will this URL render as a Farcaster mini app card?
 
 Usage: python3 check.py URL [URL ...]      (or --json for machine output)
 Stdlib only. Fetches raw HTML like a crawler (no JavaScript) and checks:

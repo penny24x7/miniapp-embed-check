@@ -1,5 +1,5 @@
 name: Mini App embed check
-description: Fail the build when a Farcaster / Base App mini app embed or farcaster.json manifest is broken.
+description: Fail the build when a Farcaster mini app embed or farcaster.json manifest is broken.
 author: penny24x7
 branding:
   icon: check-square

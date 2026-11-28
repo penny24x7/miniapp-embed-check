@@ -1,6 +1,6 @@
 # miniapp-embed-check
 
-One-file Python script + GitHub Action that tells you whether your **Farcaster / Base App mini app** will show up as a proper card with a launch button — and whether its `farcaster.json` manifest is valid.
+One-file Python script + GitHub Action that tells you whether your **Farcaster mini app** will show up as a proper card with a launch button in Farcaster clients — and whether its `farcaster.json` manifest is valid.
 
 It fetches the raw HTML the way a crawler does (no JavaScript), parses the `fc:miniapp` (or legacy `fc:frame`) tag, downloads the embed image and measures it, then reads `/.well-known/farcaster.json`. Python standard library only.
 
@@ -9,6 +9,8 @@ Rules come from the spec: https://miniapps.farcaster.xyz/docs/specification
 ## Why
 
 On 2026-11-28 I ran it on the homepages of 58 public GitHub repos tagged as Farcaster / Base mini apps.
+
+> **Note on Base App (added 2026-11-28):** Base's docs now list MiniKit and mini apps as sunset. Base App was renamed Coinbase Wallet, and it opens standard web apps in its in-app browser without a manifest or any special integration ([Base docs: Migrated and Deprecated Products](https://docs.base.org/sdks/migrated-products)). So the problems below matter for **Farcaster clients**, not for Coinbase Wallet / Base App. An earlier version of this README said "Base App"; that was wrong.
 
 - 23 of 58 no longer load (18 are paused Vercel deployments, HTTP 402).
 - Of the 35 that load, **25 have at least one breaking problem**.
